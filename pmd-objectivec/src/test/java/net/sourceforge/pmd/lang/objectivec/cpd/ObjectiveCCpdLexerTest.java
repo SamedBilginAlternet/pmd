@@ -5,6 +5,8 @@
 package net.sourceforge.pmd.lang.objectivec.cpd;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import net.sourceforge.pmd.lang.test.cpd.CpdTextComparisonTest;
 
@@ -23,6 +25,22 @@ class ObjectiveCCpdLexerTest extends CpdTextComparisonTest {
     @Test
     void testUnicodeEscape() {
         doTest("unicodeEscapeInString");
+    }
+
+    @Test
+    void testEscapeSequences() {
+        doTest("escapeSequences");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+        "x = @\"abc\\{;\n",
+        "x = @\"abc\\\";\n",
+        "x = '\\';\n",
+        "x = '\\\n';\n"
+    })
+    void testUnterminatedLiteral(String code) {
+        expectLexException(code);
     }
 
     @Test
